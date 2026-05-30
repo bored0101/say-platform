@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members Area — SAY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FAF6F0;
+      --beige: #F0E8DC;
+      --terracotta: #C4622D;
+      --brown: #5C3D2E;
+      --brown-mid: #8B6353;
+      --text-dark: #2E1F17;
+      --text-mid: #6B4C3B;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4rem;
+      background: var(--cream);
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .logo {
+      font-family: 'Lora', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    .logo span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--brown-mid);
+      display: block;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .logout-btn {
+      background: transparent;
+      border: 1.5px solid var(--brown-mid);
+      color: var(--brown-mid);
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .welcome {
+      margin-bottom: 2rem;
+    }
+
+    .welcome h1 {
+      font-family: 'Lora', serif;
+      font-size: 1.8rem;
+      color: var(--text-dark);
+    }
+
+    .card {
+      background: var(--beige);
+      border-radius: 1.2rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--terracotta);
+    }
+
+    textarea {
+      width: 100%;
+      background: var(--cream);
+      border: 2px solid transparent;
+      border-radius: 0.8rem;
+      padding: 1rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      resize: vertical;
+      min-height: 100px;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--terracotta);
+    }
+
+    .btn {
+      background: var(--terracotta);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .idea-list {
+      list-style: none;
+    }
+
+    .idea-item {
+      background: var(--cream);
+      border-radius: 0.8rem;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .idea-title {
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .idea-desc {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      color: var(--brown-mid);
+    }
+  @keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.idea-item {
+  animation: fadeInUp 0.3s ease;
+}
+
+.btn, .logout-btn, .nav-apply {
+  transition: all 0.2s ease;
+}
+
+.btn:hover, .logout-btn:hover, .nav-apply:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}</style>
+</head>
+<body>
+
+  <a href="settings.html" style="color: var(--terracotta); text-decoration: none; margin-right: 1rem;">⚙️ Settings</a><nav>
+  <div class="logo">
+    SAY
+    <span>Same As You</span>
+  </div>
+  <div class="user-info">
+    <a href="messages.html" style="color: var(--terracotta); text-decoration: none; margin-right: 1rem;">💬 Messages</a>
+    <span id="userName"></span>
+    <button class="logout-btn" onclick="logout()">Log out</button>
+  </div>
+</nav>
+
+  <div class="container">
+    <div class="welcome">
+      <h1>Welcome to SAY.</h1>
+      <p>You made it. This is the private area — only approved members.</p>
+    </div>
+
+    <div class="card">
+      <h2>Post an idea</h2>
+      <textarea id="ideaTitle" placeholder="What do you want to build? (one line title)"></textarea>
+      <textarea id="ideaDesc" placeholder="Describe it briefly... what problem does it solve? What kind of collaborators do you need?"></textarea>
+      <button class="btn" onclick="postIdea()">Post idea</button>
+    </div>
+
+    <div class="card">
+      <h2>Ideas from members</h2>
+      <div id="ideasList">Loading...</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>SAY — No small talk. Just building.</p>
+  </footer>
+
+  <script>
+    // Check if user is logged in
+    const currentUser = JSON.parse(localStorage.getItem('say_current_user'));
+    if (!currentUser) {
+      window.location.href = 'login.html';
+    }
+    document.getElementById('userName').textContent = currentUser.fullName;
+
+    function logout() {
+      localStorage.removeItem('say_current_user');
+      window.location.href = 'index.html';
+    }
+
+    function postIdea() {
+      const title = document.getElementById('ideaTitle').value.trim();
+      const desc = document.getElementById('ideaDesc').value.trim();
+
+      if (!title || !desc) {
+        alert('Please fill in both fields.');
+        return;
+      }
+
+      const ideas = JSON.parse(localStorage.getItem('say_ideas') || '[]');
+      ideas.push({
+        id: Date.now(),
+        title: title,
+        description: desc,
+        author: currentUser.fullName,
+        authorEmail: currentUser.email,
+        createdAt: new Date().toISOString(),
+        interested: []
+      });
+      localStorage.setItem('say_ideas', JSON.stringify(ideas));
+      
+      document.getElementById('ideaTitle').value = '';
+      document.getElementById('ideaDesc').value = '';
+      loadIdeas();
+    }
+
+  function loadIdeas() {
+  const ideas = JSON.parse(localStorage.getItem('say_ideas') || '[]');
+  const users = JSON.parse(localStorage.getItem('say_users') || '[]');
+  const currentUserEmail = currentUser.email;
+  const container = document.getElementById('ideasList');
+  
+  if (ideas.length === 0) {
+    container.innerHTML = '<p style="color: var(--text-mid);">No ideas posted yet. Be the first.</p>';
+    return;
+  }
+
+  container.innerHTML = ideas.map(idea => {
+    const isAuthor = idea.authorEmail === currentUserEmail;
+    const interestedCount = idea.interested ? idea.interested.length : 0;
+    const author = users.find(u => u.email === idea.authorEmail);
+    const authorAvatar = author ? `<div class="avatar-small" style="background: ${author.avatarColor || '#E76F51'}; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-size: 0.8rem;">${author.avatarIcon || '👤'}</div>` : '👤';
+    
+    return `
+      <div class="idea-item" style="animation: fadeInUp 0.3s ease;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+          ${authorAvatar}
+          <div class="idea-title">${escapeHtml(idea.title)}</div>
+        </div>
+        <div class="idea-desc">${escapeHtml(idea.description)}</div>
+        <div style="font-size:0.75rem; color:var(--brown-mid); margin-top:0.5rem;">
+          Posted by ${escapeHtml(idea.author)} · ${new Date(idea.createdAt).toLocaleDateString()}
+          ${interestedCount > 0 ? ` · ❤️ ${interestedCount} interested` : ''}
+        </div>
+        
+        ${isAuthor ? `
+          <div style="margin-top:0.8rem;">
+            <button class="btn" style="margin-top:0; padding:0.3rem 1rem; font-size:0.8rem; background:var(--brown);" onclick="viewInterested(${idea.id})">
+              👥 View interested (${interestedCount})
+            </button>
+            <button class="btn" style="margin-top:0; padding:0.3rem 1rem; font-size:0.8rem; margin-left:0.5rem;" onclick="openGroupChat(${idea.id})">
+              💬 Open group space
+            </button>
+          </div>
+        ` : `
+          ${!idea.interested.includes(currentUserEmail) ? `
+            <button class="btn" style="margin-top:0.8rem; padding:0.3rem 1rem; font-size:0.8rem;" onclick="expressInterest(${idea.id})">
+              ⭐ I'm interested
+            </button>
+          ` : `
+            <div style="margin-top:0.8rem; font-size:0.8rem; color:var(--teal);">
+              ✓ You expressed interest
+              <button class="btn" style="margin-top:0.5rem; padding:0.3rem 1rem; font-size:0.8rem; background:var(--teal);" onclick="openGroupChat(${idea.id})">
+                💬 Open group space
+              </button>
+            </div>
+          `}
+        `}
+      </div>
+    `;
+  }).join('');
+}
+
+    function expressInterest(ideaId) {
+      const ideas = JSON.parse(localStorage.getItem('say_ideas') || '[]');
+      const idea = ideas.find(i => i.id === ideaId);
+      
+      if (!idea) return;
+      
+      if (idea.interested.includes(currentUser.email)) {
+        alert('You already expressed interest in this idea.');
+        return;
+      }
+      
+      idea.interested.push(currentUser.email);
+      localStorage.setItem('say_ideas', JSON.stringify(ideas));
+      alert('Interest recorded. The idea poster will see your name.');
+      loadIdeas();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      });
+    }
+
+    loadIdeas();
+  function viewInterested(ideaId) {
+  const ideas = JSON.parse(localStorage.getItem('say_ideas') || '[]');
+  const idea = ideas.find(i => i.id === ideaId);
+  
+  if (!idea || !idea.interested || idea.interested.length === 0) {
+    alert('No one has expressed interest yet.');
+    return;
+  }
+  
+  // Get names of interested people
+  const users = JSON.parse(localStorage.getItem('say_users') || '[]');
+  const interestedNames = idea.interested.map(email => {
+    const user = users.find(u => u.email === email);
+    return user ? user.fullName : email;
+  }).join('\n• ');
+  
+  alert(`People interested in "${idea.title}":\n\n• ${interestedNames}\n\nYou can now open the group space to start collaborating.`);
+}
+
+function openGroupChat(ideaId) {
+  // Store which group we're opening
+  localStorage.setItem('say_current_idea', ideaId);
+  window.location.href = 'group.html';
+}</script>
+
+</body>
+</html>

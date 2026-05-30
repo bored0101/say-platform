@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages — SAY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FFF8F0;
+      --peach: #FFB085;
+      --burnt-orange: #E76F51;
+      --teal: #2A9D8F;
+      --deep-teal: #1E6F64;
+      --text-dark: #2E1F17;
+      --text-mid: #6B4C3B;
+      --text-soft: #9C7B6E;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--cream);
+      border-bottom: 2px solid var(--peach);
+    }
+
+    .logo {
+      font-family: 'Lora', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--burnt-orange);
+    }
+
+    .back-btn {
+      background: transparent;
+      border: 1.5px solid var(--teal);
+      color: var(--teal);
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Lora', serif;
+      font-size: 1.8rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .subhead {
+      color: var(--text-soft);
+      margin-bottom: 2rem;
+    }
+
+    .section {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .section h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .request-card, .connection-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .request-info, .connection-info {
+      flex: 1;
+    }
+
+    .request-name, .connection-name {
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .request-meta, .connection-meta {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-top: 0.2rem;
+    }
+
+    .accept-btn, .decline-btn, .dm-btn {
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 0.5rem;
+    }
+
+    .accept-btn {
+      background: var(--teal);
+      color: white;
+      border: none;
+    }
+
+    .decline-btn {
+      background: transparent;
+      color: var(--text-soft);
+      border: 1px solid var(--text-soft);
+    }
+
+    .dm-btn {
+      background: var(--peach);
+      color: var(--brown);
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-soft);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">SAY · Messages</div>
+    <button class="back-btn" onclick="goBack()">← Back to SAY</button>
+  </nav>
+
+  <div class="container">
+    <h1>Messages</h1>
+    <p class="subhead">DM requests and your connections</p>
+
+    <div class="section">
+      <h2>📨 DM Requests Received</h2>
+      <div id="receivedRequests">Loading...</div>
+    </div>
+
+    <div class="section">
+      <h2>✓ Your Connections</h2>
+      <div id="connections">Loading...</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>SAY — Same As You · DM only after both accept</p>
+  </footer>
+
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem('say_current_user'));
+    
+    if (!currentUser) {
+      window.location.href = 'login.html';
+    }
+
+    function loadRequests() {
+      const dmRequests = JSON.parse(localStorage.getItem('say_dm_requests') || '[]');
+      const received = dmRequests.filter(r => r.to === currentUser.email && r.status === 'pending');
+      
+      const container = document.getElementById('receivedRequests');
+      
+      if (received.length === 0) {
+        container.innerHTML = '<div class="empty-state">No DM requests yet.</div>';
+        return;
+      }
+      
+      container.innerHTML = received.map(req => `
+        <div class="request-card" id="req-${req.id}">
+          <div class="request-info">
+            <div class="request-name">${escapeHtml(req.fromName)}</div>
+            <div class="request-meta">wants to connect · ${new Date(req.createdAt).toLocaleDateString()}</div>
+          </div>
+          <div>
+            <button class="accept-btn" onclick="acceptRequest(${req.id})">Accept</button>
+            <button class="decline-btn" onclick="declineRequest(${req.id})">Decline</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function acceptRequest(requestId) {
+      const dmRequests = JSON.parse(localStorage.getItem('say_dm_requests') || '[]');
+      const request = dmRequests.find(r => r.id === requestId);
+      
+      if (request) {
+        request.status = 'accepted';
+        
+        // Add to connections
+        const connections = JSON.parse(localStorage.getItem('say_connections') || '[]');
+        connections.push({
+          id: Date.now(),
+          user1: currentUser.email,
+          user2: request.from,
+          user1Name: currentUser.fullName,
+          user2Name: request.fromName,
+          createdAt: new Date().toISOString()
+        });
+        localStorage.setItem('say_connections', JSON.stringify(connections));
+        localStorage.setItem('say_dm_requests', JSON.stringify(dmRequests));
+        
+        alert(`You are now connected with ${request.fromName}. You can DM them.`);
+        loadRequests();
+        loadConnections();
+      }
+    }
+    
+    function declineRequest(requestId) {
+      let dmRequests = JSON.parse(localStorage.getItem('say_dm_requests') || '[]');
+      dmRequests = dmRequests.filter(r => r.id !== requestId);
+      localStorage.setItem('say_dm_requests', JSON.stringify(dmRequests));
+      loadRequests();
+    }
+    
+    function loadConnections() {
+      const connections = JSON.parse(localStorage.getItem('say_connections') || '[]');
+      const myConnections = connections.filter(c => c.user1 === currentUser.email || c.user2 === currentUser.email);
+      
+      const container = document.getElementById('connections');
+      
+      if (myConnections.length === 0) {
+        container.innerHTML = '<div class="empty-state">No connections yet. Send DM requests from group spaces.</div>';
+        return;
+      }
+      
+      const users = JSON.parse(localStorage.getItem('say_users') || '[]');
+      
+      container.innerHTML = myConnections.map(conn => {
+        const otherEmail = conn.user1 === currentUser.email ? conn.user2 : conn.user1;
+        const otherUser = users.find(u => u.email === otherEmail);
+        const otherName = otherUser ? otherUser.fullName : otherEmail;
+        
+        return `
+          <div class="connection-card">
+            <div class="connection-info">
+              <div class="connection-name">${escapeHtml(otherName)}</div>
+              <div class="connection-meta">Connected · ${new Date(conn.createdAt).toLocaleDateString()}</div>
+            </div>
+            <a href="dm.html?with=${otherEmail}" class="dm-btn">💬 DM</a>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function goBack() {
+      window.location.href = 'members.html';
+    }
+    
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      });
+    }
+    
+    loadRequests();
+    loadConnections();
+  </script>
+
+</body>
+</html>

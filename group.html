@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group Space — SAY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FFF8F0;
+      --peach: #FFB085;
+      --burnt-orange: #E76F51;
+      --teal: #2A9D8F;
+      --deep-teal: #1E6F64;
+      --brown: #5C3D2E;
+      --text-dark: #2E1F17;
+      --text-mid: #6B4C3B;
+      --text-soft: #9C7B6E;
+      --red: #E63946;
+      --green: #2A9D8F;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--cream);
+      border-bottom: 2px solid var(--peach);
+    }
+
+    .logo {
+      font-family: 'Lora', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--burnt-orange);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-btn, .messages-btn {
+      background: transparent;
+      border: 1.5px solid var(--teal);
+      color: var(--teal);
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover, .messages-btn:hover {
+      background: var(--teal);
+      color: white;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .idea-header {
+      background: linear-gradient(135deg, var(--peach) 0%, var(--burnt-orange) 100%);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      color: white;
+    }
+
+    .idea-header h1 {
+      font-family: 'Lora', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .idea-header p {
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .chat-section {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .chat-section h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1rem;
+    }
+
+    .messages {
+      background: var(--cream);
+      border-radius: 0.8rem;
+      padding: 1rem;
+      min-height: 350px;
+      max-height: 400px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+    }
+
+    .message {
+      margin-bottom: 1rem;
+      padding: 0.8rem;
+      background: white;
+      border-radius: 0.6rem;
+      border-left: 3px solid var(--peach);
+    }
+
+    .message-author {
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--burnt-orange);
+      margin-bottom: 0.3rem;
+    }
+
+    .message-text {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .message-time {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      margin-top: 0.3rem;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .input-area input {
+      flex: 1;
+      background: var(--cream);
+      border: 2px solid #ddd;
+      border-radius: 2rem;
+      padding: 0.8rem 1.2rem;
+      font-family: 'Nunito', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-area input:focus {
+      border-color: var(--teal);
+    }
+
+    .input-area button {
+      background: var(--teal);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .input-area button:hover {
+      background: var(--deep-teal);
+    }
+
+    .members-list {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .members-list h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1rem;
+    }
+
+    .member-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .member-card:last-child {
+      border-bottom: none;
+    }
+
+    .member-name {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .dm-request-btn {
+      background: var(--peach);
+      color: var(--brown);
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .dm-request-btn:hover {
+      background: var(--burnt-orange);
+      color: white;
+    }
+
+    .dm-request-sent {
+      font-size: 0.7rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .rule-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-top: 2rem;
+      padding: 1rem;
+      border-top: 1px solid #eee;
+    }
+
+    .error-msg {
+      color: var(--red);
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+  .avatar-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.typing-indicator {
+  display: inline-flex;
+  gap: 0.2rem;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  background: var(--cream);
+  border-radius: 1rem;
+  font-size: 0.7rem;
+  color: var(--text-soft);
+  animation: pulse 1.5s infinite;
+}</style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">SAY · Group Space</div>
+    <div class="nav-links">
+      <a href="messages.html" class="messages-btn">💬 Messages</a>
+      <button class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+  </nav>
+
+  <div class="container" id="container">
+    <div class="idea-header" id="ideaHeader">
+      Loading...
+    </div>
+
+    <div class="chat-section">
+      <h3>📌 Collaboration board — keep it focused</h3>
+      <div class="messages" id="messages">
+        Loading...
+      </div>
+      <div class="input-area">
+        <input type="text" id="messageInput" placeholder="Share an update, ask a question..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+      <div class="error-msg" id="profanityError">❌ No swearing allowed. Please keep it respectful.</div>
+    </div>
+
+    <div class="members-list" id="membersList">
+      Loading...
+    </div>
+    <div class="rule-note">
+      💡 SAY rule: Work first. If you vibe with someone, send a DM request. Both must accept to chat privately.
+    </div>
+  </div>
+
+  <footer>
+    <p>SAY — Same As You · Building together</p>
+  </footer>
+
+  <script>
+    // Bad words list (simple profanity filter)
+    const badWords = ['fuck', 'shit', 'damn', 'bitch', 'crap', 'ass', 'hell', 'dick', 'pussy', 'fag', 'nigga', 'nigger', 'whore', 'slut'];
+
+    function containsProfanity(text) {
+      const lowerText = text.toLowerCase();
+      return badWords.some(word => lowerText.includes(word));
+    }
+
+    const currentUser = JSON.parse(localStorage.getItem('say_current_user'));
+    const ideaId = localStorage.getItem('say_current_idea');
+    
+    if (!currentUser || !ideaId) {
+      window.location.href = 'members.html';
+    }
+
+    let currentIdea = null;
+
+    function loadGroup() {
+      const ideas = JSON.parse(localStorage.getItem('say_ideas') || '[]');
+      currentIdea = ideas.find(i => i.id == ideaId);
+      
+      if (!currentIdea) {
+        document.getElementById('container').innerHTML = '<div class="container"><p>Idea not found. <a href="members.html">Go back</a></p></div>';
+        return;
+      }
+      
+      const hasAccess = currentIdea.authorEmail === currentUser.email || 
+                        (currentIdea.interested && currentIdea.interested.includes(currentUser.email));
+      
+      if (!hasAccess) {
+        document.getElementById('container').innerHTML = '<div class="container"><p>You don\'t have access to this group space. <a href="members.html">Go back</a></p></div>';
+        return;
+      }
+      
+      document.getElementById('ideaHeader').innerHTML = `
+        <h1>${escapeHtml(currentIdea.title)}</h1>
+        <p>${escapeHtml(currentIdea.description)}</p>
+        <div style="font-size:0.8rem; margin-top:0.8rem; opacity:0.9;">Created by ${escapeHtml(currentIdea.author)}</div>
+      `;
+      
+      loadMessages();
+      loadMembers();
+    }
+    
+    function loadMessages() {
+  const messages = JSON.parse(localStorage.getItem(`say_group_${ideaId}_messages`) || '[]');
+  const users = JSON.parse(localStorage.getItem('say_users') || '[]');
+  const container = document.getElementById('messages');
+  
+  if (messages.length === 0) {
+    container.innerHTML = '<div style="text-align:center; color:var(--text-soft); padding:2rem;">💬 No messages yet. Start the conversation — keep it focused on the work.</div>';
+    return;
+  }
+  
+  container.innerHTML = messages.map(msg => {
+    const author = users.find(u => u.email === msg.authorEmail);
+    const avatar = author ? `<div class="avatar-small" style="background: ${author.avatarColor || '#E76F51'}; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 0.7rem; margin-right: 0.5rem;">${author.avatarIcon || '👤'}</div>` : '👤';
+    
+    return `
+      <div class="message">
+        <div style="display: flex; align-items: center;">
+          ${avatar}
+          <div class="message-author">${escapeHtml(msg.author)}</div>
+        </div>
+        <div class="message-text">${escapeHtml(msg.text)}</div>
+        <div class="message-time">${new Date(msg.time).toLocaleString()}</div>
+      </div>
+    `;
+  }).join('');
+  
+  container.scrollTop = container.scrollHeight;
+}
+    
+    function loadMembers() {
+      const users = JSON.parse(localStorage.getItem('say_users') || '[]');
+      const interestedPeople = currentIdea.interested || [];
+      const members = [currentIdea.authorEmail, ...interestedPeople];
+      const uniqueMembers = [...new Set(members)];
+      
+      // Get DM requests status
+      const dmRequests = JSON.parse(localStorage.getItem('say_dm_requests') || '[]');
+      
+      const memberCards = uniqueMembers.map(email => {
+        const user = users.find(u => u.email === email);
+        if (!user) return null;
+        if (user.email === currentUser.email) return null; // Don't show current user
+        
+        // Check if DM request already sent
+        const requestSent = dmRequests.some(r => 
+          r.from === currentUser.email && r.to === user.email && r.status === 'pending'
+        );
+        
+        const alreadyConnected = checkIfConnected(user.email);
+        
+        return `
+          <div class="member-card">
+            <span class="member-name">${escapeHtml(user.fullName)}</span>
+            ${!alreadyConnected ? `
+              ${!requestSent ? `
+                <button class="dm-request-btn" onclick="sendDMRequest('${user.email}', '${escapeHtml(user.fullName)}')">
+                  📨 Request DM
+                </button>
+              ` : `
+                <span class="dm-request-sent">✓ Request sent</span>
+              `}
+            ` : `
+              <span class="dm-request-sent">✓ Connected · <a href="dm.html?with=${user.email}" style="color:var(--teal);">DM</a></span>
+            `}
+          </div>
+        `;
+      }).filter(m => m !== null).join('');
+      
+      document.getElementById('membersList').innerHTML = `
+        <h3>👥 Collaborators in this space (${uniqueMembers.length - 1})</h3>
+        ${memberCards || '<p>No other members yet.</p>'}
+      `;
+    }
+    
+    function checkIfConnected(otherEmail) {
+      const connections = JSON.parse(localStorage.getItem('say_connections') || '[]');
+      return connections.some(c => 
+        (c.user1 === currentUser.email && c.user2 === otherEmail) ||
+        (c.user1 === otherEmail && c.user2 === currentUser.email)
+      );
+    }
+    
+    function sendDMRequest(toEmail, toName) {
+      const dmRequests = JSON.parse(localStorage.getItem('say_dm_requests') || '[]');
+      
+      // Check if already sent
+      const alreadySent = dmRequests.some(r => 
+        r.from === currentUser.email && r.to === toEmail && r.status === 'pending'
+      );
+      
+      if (alreadySent) {
+        alert('DM request already sent to this person.');
+        return;
+      }
+      
+      dmRequests.push({
+        id: Date.now(),
+        from: currentUser.email,
+        fromName: currentUser.fullName,
+        to: toEmail,
+        toName: toName,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      });
+      
+      localStorage.setItem('say_dm_requests', JSON.stringify(dmRequests));
+      alert(`DM request sent to ${toName}. They will see it in their Messages page.`);
+      loadMembers(); // Refresh
+    }
+    
+    function goBack() {
+      window.location.href = 'members.html';
+    }
+    
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      });
+    }
+    
+    loadGroup();
+    
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && document.activeElement.id === 'messageInput') {
+        sendMessage();
+      }
+    });
+  </script>
+
+</body>
+</html>

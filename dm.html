@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private DM — SAY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FFF8F0;
+      --peach: #FFB085;
+      --burnt-orange: #E76F51;
+      --teal: #2A9D8F;
+      --deep-teal: #1E6F64;
+      --text-dark: #2E1F17;
+      --text-mid: #6B4C3B;
+      --text-soft: #9C7B6E;
+      --red: #E63946;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--cream);
+      border-bottom: 2px solid var(--peach);
+    }
+
+    .logo {
+      font-family: 'Lora', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--burnt-orange);
+    }
+
+    .back-btn {
+      background: transparent;
+      border: 1.5px solid var(--teal);
+      color: var(--teal);
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--deep-teal) 100%);
+      border-radius: 1rem;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1.5rem;
+      color: white;
+    }
+
+    .chat-header h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .chat-header p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .messages {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      min-height: 400px;
+      max-height: 450px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+    }
+
+    .message {
+      margin-bottom: 1rem;
+      padding: 0.8rem;
+      border-radius: 0.6rem;
+      max-width: 80%;
+    }
+
+    .message.sent {
+      background: var(--teal);
+      color: white;
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .message.received {
+      background: var(--cream);
+      border-left: 3px solid var(--peach);
+    }
+
+    .message-author {
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .message.sent .message-author {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .message.received .message-author {
+      color: var(--burnt-orange);
+    }
+
+    .message-text {
+      font-size: 0.9rem;
+    }
+
+    .message-time {
+      font-size: 0.65rem;
+      margin-top: 0.3rem;
+      opacity: 0.7;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .input-area input {
+      flex: 1;
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 2rem;
+      padding: 0.8rem 1.2rem;
+      font-family: 'Nunito', sans-serif;
+      outline: none;
+    }
+
+    .input-area input:focus {
+      border-color: var(--teal);
+    }
+
+    .input-area button {
+      background: var(--teal);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .error-msg {
+      color: var(--red);
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">SAY · Private DM</div>
+    <button class="back-btn" onclick="goBack()">← Back to Messages</button>
+  </nav>
+
+  <div class="container">
+    <div class="chat-header" id="chatHeader">
+      Loading...
+    </div>
+
+    <div class="messages" id="messages">
+      Loading...
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="messageInput" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+    <div class="error-msg" id="profanityError">❌ No swearing allowed. Please keep it respectful.</div>
+  </div>
+
+  <footer>
+    <p>SAY — Same As You · Private conversation</p>
+  </footer>
+
+  <script>
+    const badWords = ['fuck', 'shit', 'damn', 'bitch', 'crap', 'ass', 'hell', 'dick', 'pussy', 'fag', 'nigga', 'nigger', 'whore', 'slut'];
+
+    function containsProfanity(text) {
+      const lowerText = text.toLowerCase();
+      return badWords.some(word => lowerText.includes(word));
+    }
+
+    const currentUser = JSON.parse(localStorage.getItem('say_current_user'));
+    
+    if (!currentUser) {
+      window.location.href = 'login.html';
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const otherEmail = urlParams.get('with');
+    
+    if (!otherEmail) {
+      window.location.href = 'messages.html';
+    }
+
+    let otherUser = null;
+    let otherName = '';
+
+    function loadChat() {
+      const users = JSON.parse(localStorage.getItem('say_users') || '[]');
+      otherUser = users.find(u => u.email === otherEmail);
+      otherName = otherUser ? otherUser.fullName : otherEmail;
+      
+      document.getElementById('chatHeader').innerHTML = `
+        <h2>💬 ${escapeHtml(otherName)}</h2>
+        <p>Private conversation · Be respectful</p>
+      `;
+      
+      loadMessages();
+    }
+    
+    function loadMessages() {
+      const dmId = getDMId(currentUser.email, otherEmail);
+      const messages = JSON.parse(localStorage.getItem(`say_dm_${dmId}`) || '[]');
+      const container = document.getElementById('messages');
+      
+      if (messages.length === 0) {
+        container.innerHTML = '<div style="text-align:center; color:var(--text-soft); padding:2rem;">No messages yet. Say hello!</div>';
+        return;
+      }
+      
+      container.innerHTML = messages.map(msg => `
+        <div class="message ${msg.from === currentUser.email ? 'sent' : 'received'}">
+          <div class="message-author">${msg.from === currentUser.email ? 'You' : escapeHtml(msg.fromName)}</div>
+          <div class="message-text">${escapeHtml(msg.text)}</div>
+          <div class="message-time">${new Date(msg.time).toLocaleString()}</div>
+        </div>
+      `).join('');
+      
+      container.scrollTop = container.scrollHeight;
+    }
+    
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const text = input.value.trim();
+      const errorDiv = document.getElementById('profanityError');
+      
+      if (!text) return;
+      
+      if (containsProfanity(text)) {
+        errorDiv.style.display = 'block';
+        setTimeout(() => { errorDiv.style.display = 'none'; }, 3000);
+        return;
+      }
+      
+      errorDiv.style.display = 'none';
+      
+      const dmId = getDMId(currentUser.email, otherEmail);
+      const messages = JSON.parse(localStorage.getItem(`say_dm_${dmId}`) || '[]');
+      
+      messages.push({
+        id: Date.now(),
+        from: currentUser.email,
+        fromName: currentUser.fullName,
+        to: otherEmail,
+        text: text,
+        time: new Date().toISOString()
+      });
+      
+      localStorage.setItem(`say_dm_${dmId}`, JSON.stringify(messages));
+      input.value = '';
+      loadMessages();
+    }
+    
+    function getDMId(email1, email2) {
+      return [email1, email2].sort().join('_');
+    }
+    
+    function goBack() {
+      window.location.href = 'messages.html';
+    }
+    
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      });
+    }
+    
+    loadChat();
+    
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && document.activeElement.id === 'messageInput') {
+        sendMessage();
+      }
+    });
+  let typingTimeout;
+
+function showTyping() {
+  const otherPerson = document.querySelector('.chat-header h2').innerText.replace('💬 ', '');
+  const container = document.getElementById('messages');
+  let typingDiv = document.getElementById('typingIndicator');
+  
+  if (!typingDiv) {
+    typingDiv = document.createElement('div');
+    typingDiv.id = 'typingIndicator';
+    typingDiv.className = 'typing-indicator';
+    typingDiv.innerHTML = `${otherPerson} is typing...`;
+    container.appendChild(typingDiv);
+    container.scrollTop = container.scrollHeight;
+  }
+  
+  clearTimeout(typingTimeout);
+  typingTimeout = setTimeout(() => {
+    const indicator = document.getElementById('typingIndicator');
+    if (indicator) indicator.remove();
+  }, 1500);
+}
+
+// Add to your message input
+document.getElementById('messageInput').addEventListener('input', showTyping);</script>
+
+</body>
+</html>

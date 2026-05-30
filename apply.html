@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply — SAY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FAF6F0;
+      --beige: #F0E8DC;
+      --terracotta: #C4622D;
+      --terra-light: #E8845A;
+      --brown: #5C3D2E;
+      --brown-mid: #8B6353;
+      --brown-light: #BFA094;
+      --text-dark: #2E1F17;
+      --text-mid: #6B4C3B;
+      --text-soft: #9C7B6E;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4rem;
+      background: var(--cream);
+    }
+
+    .logo {
+      font-family: 'Lora', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      text-decoration: none;
+    }
+
+    .logo span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-soft);
+      font-family: 'Nunito', sans-serif;
+      display: block;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      color: var(--text-mid);
+      max-width: 520px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    .form-wrap {
+      max-width: 680px;
+      margin: 3rem auto 6rem;
+      padding: 0 1.5rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px solid var(--beige);
+    }
+
+    .question-block {
+      margin-bottom: 2.2rem;
+    }
+
+    .question-block label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .question-block .sub {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-soft);
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--beige);
+      border-radius: 0.8rem;
+      padding: 0.9rem 1.2rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      border: 2px solid transparent;
+    }
+
+    .option:hover { background: #e8ddd1; }
+
+    .option input[type="radio"] {
+      accent-color: var(--terracotta);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option input[type="radio"]:checked + span {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .option span {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+    }
+
+    textarea {
+      width: 100%;
+      background: var(--beige);
+      border: 2px solid transparent;
+      border-radius: 0.8rem;
+      padding: 1rem 1.2rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      resize: vertical;
+      min-height: 120px;
+      transition: border-color 0.15s;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--terra-light);
+    }
+
+    textarea::placeholder {
+      color: var(--text-soft);
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      background: var(--beige);
+      border: 2px solid transparent;
+      border-radius: 0.8rem;
+      padding: 0.9rem 1.2rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus {
+      border-color: var(--terra-light);
+    }
+
+    input::placeholder { color: var(--text-soft); }
+
+    .gap { margin-bottom: 3rem; }
+
+    .submit-area {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .submit-area p {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-submit {
+      background: var(--terracotta);
+      color: white;
+      border: none;
+      padding: 1rem 3rem;
+      border-radius: 3rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-submit:hover {
+      background: var(--brown);
+      transform: translateY(-2px);
+    }
+
+    /* SUCCESS SCREEN */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 6rem 2rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .success-screen h2 {
+      font-family: 'Lora', serif;
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .success-screen p {
+      color: var(--text-mid);
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .success-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* REJECTED SCREEN */
+    .rejected-screen {
+      display: none;
+      text-align: center;
+      padding: 6rem 2rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .rejected-screen h2 {
+      font-family: 'Lora', serif;
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .rejected-screen p {
+      color: var(--text-mid);
+      font-size: 1rem;
+    }
+
+    footer {
+      background: var(--beige);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 1.2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">
+      SAY
+      <span>Same As You</span>
+    </a>
+  </nav>
+
+  <!-- APPLICATION FORM -->
+  <div id="formSection">
+
+    <div class="page-header">
+      <h1>Apply for access</h1>
+      <p>This takes about 5 minutes. Answer honestly — we're not looking for the right words, we're looking for the right mindset.</p>
+    </div>
+
+    <div class="form-wrap">
+
+      <!-- BASIC INFO -->
+      <div class="section-label">About you</div>
+
+      <div class="question-block">
+        <label>Your first name</label>
+        <input type="text" id="firstName" placeholder="First name" />
+      </div>
+
+      <div class="question-block">
+        <label>Your email address</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+      </div>
+
+      <div class="gap"></div>
+
+      <!-- AUTO QUESTIONS -->
+      <div class="section-label">A few quick questions</div>
+
+      <div class="question-block">
+        <label>What are you here to do?</label>
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="q1" value="build" />
+            <span>Build a project or idea with the right people</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q1" value="friends" />
+            <span>Meet new friends and have conversations</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q1" value="browse" />
+            <span>Browse around and see what's here</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q1" value="network" />
+            <span>Grow my network and get exposure</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label>How would you describe yourself socially?</label>
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="q2" value="introvert" />
+            <span>Introverted — I recharge alone and find social situations draining</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q2" value="anxious" />
+            <span>Socially anxious — I want to connect but it's genuinely hard</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q2" value="quiet" />
+            <span>Quiet by nature — I observe more than I speak</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q2" value="extrovert" />
+            <span>Extroverted — I love meeting people and thrive socially</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label>What do you expect from SAY?</label>
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="q3" value="collaborate" />
+            <span>A focused place to find collaborators and make real progress</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q3" value="chat" />
+            <span>Casual conversations and a sense of community</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q3" value="audience" />
+            <span>An audience for my ideas and content</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q3" value="unsure" />
+            <span>Not sure yet — just exploring</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="gap"></div>
+
+      <!-- MANUAL QUESTIONS -->
+      <div class="section-label">Tell us a little more</div>
+
+      <div class="question-block">
+        <label>What's one idea or project you've been sitting on?
+          <span class="sub">It doesn't have to be big. It doesn't have to be polished. Just honest.</span>
+        </label>
+        <textarea id="q4" placeholder="I've been thinking about building..."></textarea>
+      </div>
+
+      <div class="question-block">
+        <label>What's held you back from acting on it so far?
+          <span class="sub">Be real. This is the whole reason SAY exists.</span>
+        </label>
+        <textarea id="q5" placeholder="Honestly..."></textarea>
+      </div>
+
+      <div class="question-block">
+        <label>What would you bring to a collaboration?
+          <span class="sub">Skills, ideas, perspective, work ethic — anything counts.</span>
+        </label>
+        <textarea id="q6" placeholder="I'm good at... / I bring..."></textarea>
+      </div>
+
+      <div class="submit-area">
+        <p>We read every application personally. You'll hear back by email.</p>
+        <button class="btn-submit" onclick="submitApplication()">Submit my application</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUCCESS SCREEN (UPDATED WITH SIGNUP LINK) -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✉️</div>
+    <h2>Application received.</h2>
+    <p>Thank you, we've got your answers.</p>
+    <p>If you're approved, you'll get an email. Then come back and <a href="signup.html" style="color: var(--terracotta);">create your account here</a>.</p>
+    <p style="margin-top:1.5rem; font-size:0.85rem; color: var(--text-soft);">— The SAY founder</p>
+  </div>
+
+  <!-- REJECTED SCREEN -->
+  <div class="rejected-screen" id="rejectedScreen">
+    <h2>Thanks for applying.</h2>
+    <p>Based on your answers, SAY isn't the right fit right now.</p>
+    <p style="margin-top:1rem;">SAY is built specifically for people who want to build and collaborate — not for browsing, socialising, or networking. If that changes, you're welcome to apply again.</p>
+  </div>
+
+  <footer>
+    <p>© 2025 SAY — Same As You &nbsp;·&nbsp; A space built for people who think more than they speak.</p>
+  </footer>
+
+  <script>
+    function submitApplication() {
+
+      // Get values
+      const firstName = document.getElementById('firstName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      const q3 = document.querySelector('input[name="q3"]:checked');
+      const q4 = document.getElementById('q4').value.trim();
+      const q5 = document.getElementById('q5').value.trim();
+      const q6 = document.getElementById('q6').value.trim();
+
+      // Basic validation
+      if (!firstName || !email || !q1 || !q2 || !q3 || !q4 || !q5 || !q6) {
+        alert('Please answer all the questions before submitting.');
+        return;
+      }
+
+      // AUTO REJECT logic
+      const rejectAnswers = ['friends', 'browse', 'network', 'extrovert', 'chat', 'audience', 'unsure'];
+      const answers = [q1.value, q2.value, q3.value];
+      const autoRejected = answers.some(a => rejectAnswers.includes(a));
+
+      // Hide form
+      document.getElementById('formSection').style.display = 'none';
+
+      if (autoRejected) {
+        document.getElementById('rejectedScreen').style.display = 'block';
+      } else {
+        document.getElementById('successScreen').style.display = 'block';
+        // Later: save to dashboard for manual review
+      }
+
+      window.scrollTo(0, 0);
+    }
+  </script>
+
+</body>
+</html>

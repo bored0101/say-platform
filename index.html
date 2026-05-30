@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAY — Same As You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FAF6F0;
+      --beige: #F0E8DC;
+      --terracotta: #C4622D;
+      --terra-light: #E8845A;
+      --brown: #5C3D2E;
+      --brown-mid: #8B6353;
+      --brown-light: #BFA094;
+      --text-dark: #2E1F17;
+      --text-mid: #6B4C3B;
+      --text-soft: #9C7B6E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4rem;
+      background: var(--cream);
+    }
+
+    .logo {
+      font-family: 'Lora', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.05em;
+    }
+
+    .logo span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-soft);
+      font-family: 'Nunito', sans-serif;
+      display: block;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .nav-apply {
+      background: var(--terracotta);
+      color: white;
+      padding: 0.6rem 1.6rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .nav-apply:hover { background: var(--brown); }
+
+    /* HERO */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(160deg, var(--cream) 60%, var(--beige) 100%);
+    }
+
+    .hero-inner { max-width: 720px; }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--beige);
+      color: var(--brown-mid);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.25;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-mid);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--terracotta);
+      color: white;
+      padding: 1rem 2.8rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .hero-cta:hover {
+      background: var(--brown);
+      transform: translateY(-2px);
+    }
+
+    .hero-note {
+      margin-top: 1.2rem;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--terra-light);
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+
+    /* NOT FOR EVERYONE */
+    .section-honest {
+      background: var(--beige);
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .section-honest h2 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-honest > p {
+      max-width: 560px;
+      margin: 0 auto 3rem;
+      color: var(--text-mid);
+      font-size: 1rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .col-card {
+      background: var(--cream);
+      border-radius: 1.2rem;
+      padding: 2rem;
+      text-align: left;
+    }
+
+    .col-card h3 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .col-card.yes h3 { color: var(--terracotta); }
+    .col-card.no h3 { color: var(--brown-light); }
+
+    .col-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .col-card ul li {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    .col-card.yes ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .col-card.no ul li::before {
+      content: '×';
+      position: absolute;
+      left: 0;
+      color: var(--brown-light);
+      font-weight: 700;
+    }
+
+    /* HOW IT WORKS */
+    .section-how {
+      padding: 6rem 2rem;
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .section-how h2 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--text-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-how > p {
+      color: var(--text-mid);
+      margin-bottom: 3.5rem;
+      font-size: 1rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .step {
+      background: var(--beige);
+      border-radius: 1.2rem;
+      padding: 2rem 1.5rem;
+      text-align: left;
+    }
+
+    .step-num {
+      font-family: 'Lora', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--terra-light);
+      margin-bottom: 0.8rem;
+    }
+
+    .step h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .step p {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* QUOTE SECTION */
+    .section-quote {
+      background: var(--brown);
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .section-quote blockquote {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-style: italic;
+      color: var(--beige);
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.6;
+    }
+
+    .section-quote cite {
+      font-size: 0.85rem;
+      color: var(--brown-light);
+      font-style: normal;
+      letter-spacing: 0.1em;
+    }
+
+    /* FINAL CTA */
+    .section-final {
+      padding: 7rem 2rem;
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .section-final h2 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .section-final h2 em {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+
+    .section-final p {
+      color: var(--text-mid);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--beige);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      SAY
+      <span>Same As You</span>
+    </div>
+    <a href="apply.html" class="nav-apply">Apply for access</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">Not a social network. Not a friendship app.</div>
+      <h1>You have ideas.<br>You just need the <em>right room.</em></h1>
+      <p>SAY is a private space for people who think a lot, say little, and want to build something real. No small talk. No performance. Just focused people working on things that matter.</p>
+      <a href="apply.html" class="hero-cta">Apply to join SAY</a>
+      <p class="hero-note">Applications are reviewed personally. Not everyone gets in.</p>
+    </div>
+  </section>
+
+  <!-- NOT FOR EVERYONE -->
+  <section class="section-honest">
+    <h2>This space isn't for everyone.<br>That's the point.</h2>
+    <p>SAY is selective by design. The quality of this community depends on who we let through the door.</p>
+    <div class="two-col">
+      <div class="col-card yes">
+        <h3>You belong here if</h3>
+        <ul>
+          <li>You have an idea you want to build</li>
+          <li>You struggle to express yourself socially</li>
+          <li>You want collaborators, not an audience</li>
+          <li>You're serious about making something real</li>
+          <li>You'd rather do the work than talk about it</li>
+        </ul>
+      </div>
+      <div class="col-card no">
+        <h3>This isn't for you if</h3>
+        <ul>
+          <li>You're looking for friends or romance</li>
+          <li>You want casual chat or small talk</li>
+          <li>You're here to browse and not contribute</li>
+          <li>You want followers or an audience</li>
+          <li>You're not ready to commit to building</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section-how">
+    <h2>How SAY works</h2>
+    <p>Simple, focused, and built around one thing — making progress together.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Apply</h3>
+        <p>Answer a short set of questions. We review them personally. Only the right people get approved.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Post your idea</h3>
+        <p>Once inside, share what you want to build. Keep it real. No pitching, just honest description.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Find your people</h3>
+        <p>Others who want in express interest. You decide who joins your space.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Build together</h3>
+        <p>Work inside a private group. No distractions. No noise. Just the work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="section-quote">
+    <blockquote>"You're not too quiet. You're just in the wrong room."</blockquote>
+    <cite>— Why SAY exists</cite>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section-final">
+    <div class="divider" style="margin-bottom: 2.5rem;"></div>
+    <h2>Ready to stop sitting on<br>what you <em>actually</em> want to build?</h2>
+    <p>Applications take less than 5 minutes. We read every single one.</p>
+    <a href="apply.html" class="hero-cta">Apply for access</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 SAY — Same As You &nbsp;·&nbsp; A space built for people who think more than they speak.</p>
+  </footer>
+
+</body>
+</html>

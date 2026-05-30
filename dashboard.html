@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Founder Dashboard — SAY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FAF6F0;
+      --beige: #F0E8DC;
+      --terracotta: #C4622D;
+      --terra-light: #E8845A;
+      --brown: #5C3D2E;
+      --brown-mid: #8B6353;
+      --brown-light: #BFA094;
+      --text-dark: #2E1F17;
+      --text-mid: #6B4C3B;
+      --text-soft: #9C7B6E;
+      --green: #3a7d44;
+      --red: #a0291e;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    /* LOGIN SCREEN */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+    }
+
+    .login-box {
+      background: var(--beige);
+      border-radius: 1.5rem;
+      padding: 3rem 2.5rem;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .login-box h1 {
+      font-family: 'Lora', serif;
+      font-size: 1.8rem;
+      color: var(--terracotta);
+      margin-bottom: 0.3rem;
+    }
+
+    .login-box p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 2rem;
+    }
+
+    .login-box input {
+      width: 100%;
+      background: var(--cream);
+      border: 2px solid transparent;
+      border-radius: 0.8rem;
+      padding: 0.9rem 1.2rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+      margin-bottom: 1rem;
+      transition: border-color 0.15s;
+    }
+
+    .login-box input:focus { border-color: var(--terra-light); }
+
+    .login-btn {
+      width: 100%;
+      background: var(--terracotta);
+      color: white;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 2rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .login-btn:hover { background: var(--brown); }
+
+    .login-error {
+      color: var(--red);
+      font-size: 0.85rem;
+      margin-top: 0.8rem;
+      display: none;
+    }
+
+    /* DASHBOARD */
+    .dashboard { display: none; }
+
+    .dash-nav {
+      background: var(--brown);
+      padding: 1.2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dash-nav .logo {
+      font-family: 'Lora', serif;
+      font-size: 1.4rem;
+      color: var(--beige);
+    }
+
+    .dash-nav .logo span {
+      font-size: 0.75rem;
+      color: var(--brown-light);
+      font-family: 'Nunito', sans-serif;
+      display: block;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .logout-btn {
+      background: transparent;
+      border: 1.5px solid var(--brown-light);
+      color: var(--brown-light);
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: var(--brown-light);
+      color: var(--brown);
+    }
+
+    .dash-header {
+      padding: 2.5rem 2.5rem 1rem;
+      border-bottom: 1.5px solid var(--beige);
+    }
+
+    .dash-header h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .dash-header p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      padding: 1.2rem 2.5rem 0;
+    }
+
+    .tab {
+      padding: 0.5rem 1.4rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      background: var(--beige);
+      color: var(--text-mid);
+      transition: all 0.15s;
+    }
+
+    .tab.active {
+      background: var(--terracotta);
+      color: white;
+    }
+
+    .applicant-list {
+      padding: 1.5rem 2.5rem 4rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .applicant-card {
+      background: var(--beige);
+      border-radius: 1.2rem;
+      padding: 1.8rem 2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .applicant-name {
+      font-family: 'Lora', serif;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+    }
+
+    .applicant-email {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-top: 0.1rem;
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 2rem;
+    }
+
+    .status-pending {
+      background: #f5e6c8;
+      color: #7a5c1e;
+    }
+
+    .status-approved {
+      background: #d4edda;
+      color: #2d6a3f;
+    }
+
+    .status-rejected {
+      background: #f5d5d3;
+      color: #7a2020;
+    }
+
+    .answers-section { margin-bottom: 1.5rem; }
+
+    .answer-block { margin-bottom: 1.2rem; }
+
+    .answer-q {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      margin-bottom: 0.3rem;
+    }
+
+    .answer-a {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: var(--cream);
+      border-radius: 0.6rem;
+      padding: 0.8rem 1rem;
+      line-height: 1.6;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-approve {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.6rem;
+      border-radius: 2rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-approve:hover { opacity: 0.85; }
+
+    .btn-reject {
+      background: transparent;
+      color: var(--red);
+      border: 1.5px solid var(--red);
+      padding: 0.6rem 1.6rem;
+      border-radius: 2rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-reject:hover {
+      background: var(--red);
+      color: white;
+    }
+
+    .decided-label {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      font-style: italic;
+      padding: 0.6rem 0;
+    }
+
+    @media (max-width: 600px) {
+      .dash-nav { padding: 1rem 1.2rem; }
+      .dash-header { padding: 1.5rem 1.2rem 0.8rem; }
+      .tabs { padding: 1rem 1.2rem 0; }
+      .applicant-list { padding: 1.2rem 1.2rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <h1>SAY</h1>
+      <p>Founder dashboard — private access only</p>
+      <input type="text" id="loginUser" placeholder="Username" />
+      <input type="password" id="loginPass" placeholder="Password" />
+      <button class="login-btn" onclick="doLogin()">Enter dashboard</button>
+      <p class="login-error" id="loginError">Wrong username or password.</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard" id="dashboard">
+
+    <div class="dash-nav">
+      <div class="logo">
+        SAY
+        <span>Founder Dashboard</span>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Log out</button>
+    </div>
+
+    <div class="dash-header">
+      <h2>Applications</h2>
+      <p id="dashSubtitle">Loading...</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('pending', this)">Pending review</button>
+      <button class="tab" onclick="switchTab('approved', this)">Approved</button>
+      <button class="tab" onclick="switchTab('rejected', this)">Rejected</button>
+    </div>
+
+    <div class="applicant-list" id="applicantList"></div>
+
+  </div>
+
+  <script>
+    // ── FOUNDER LOGIN ──────────────────────────────────────────
+    // Change these to whatever you want
+    const FOUNDER_USER = 'founder';
+    const FOUNDER_PASS = 'say2025';
+
+    function doLogin() {
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value.trim();
+      if (u === FOUNDER_USER && p === FOUNDER_PASS) {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        loadDashboard();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    }
+
+    function doLogout() {
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('loginUser').value = '';
+      document.getElementById('loginPass').value = '';
+    }
+
+    // ── SAMPLE DATA ────────────────────────────────────────────
+    // Later this will come from a real database.
+    // For now, applications are stored here so you can test the dashboard.
+    let applications = [
+      {
+        id: 1,
+        name: 'Priya S.',
+        email: 'priya@example.com',
+        status: 'pending',
+        answers: {
+          idea: "I've been sitting on an app idea for people with ADHD to manage their day without feeling overwhelmed by typical to-do apps. Every productivity app I try is designed for people who already have it together.",
+          heldBack: "Honestly, I don't know how to code and every time I bring it up to someone they either don't get it or try to take it over. I work better quietly.",
+          brings: "I'm a designer and I understand the problem deeply because I live it. I can design the whole thing. I just need someone who can build."
+        }
+      },
+      {
+        id: 2,
+        name: 'James T.',
+        email: 'james@example.com',
+        status: 'pending',
+        answers: {
+          idea: "A platform for local musicians to find each other and collaborate on recordings without having to go through the awkward open mic networking scene.",
+          heldBack: "Social anxiety makes it hard to put myself out there. I've had the idea for two years but never felt like I had the right people around me to even start.",
+          brings: "Music production skills, an ear for product experience, and I'm very patient and reliable. I finish what I start."
+        }
+      },
+      {
+        id: 3,
+        name: 'Nour A.',
+        email: 'nour@example.com',
+        status: 'approved',
+        answers: {
+          idea: "An online resource hub for first-generation university students who don't have family guidance on navigating academia.",
+          heldBack: "I second-guess myself constantly. I also didn't know where to find people who'd take it seriously without making it a social thing.",
+          brings: "Research, writing, and the lived experience. I know this gap exists because I lived through it."
+        }
+      }
+    ];
+
+    let currentTab = 'pending';
+
+    function loadDashboard() {
+      updateSubtitle();
+      renderList('pending');
+    }
+
+    function updateSubtitle() {
+      const pending = applications.filter(a => a.status === 'pending').length;
+      document.getElementById('dashSubtitle').textContent =
+        pending === 0
+          ? 'No pending applications right now.'
+          : `${pending} application${pending > 1 ? 's' : ''} waiting for your review.`;
+    }
+
+    function switchTab(tab, el) {
+      currentTab = tab;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      renderList(tab);
+    }
+
+    function renderList(tab) {
+      const list = document.getElementById('applicantList');
+      const filtered = applications.filter(a => a.status === tab);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">No ${tab} applications.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(app => `
+        <div class="applicant-card" id="card-${app.id}">
+          <div class="card-top">
+            <div>
+              <div class="applicant-name">${app.name}</div>
+              <div class="applicant-email">${app.email}</div>
+            </div>
+            <span class="status-badge status-${app.status}">${app.status}</span>
+          </div>
+          <div class="answers-section">
+            <div class="answer-block">
+              <div class="answer-q">Their idea</div>
+              <div class="answer-a">${app.answers.idea}</div>
+            </div>
+            <div class="answer-block">
+              <div class="answer-q">What held them back</div>
+              <div class="answer-a">${app.answers.heldBack}</div>
+            </div>
+            <div class="answer-block">
+              <div class="answer-q">What they bring</div>
+              <div class="answer-a">${app.answers.brings}</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            ${app.status === 'pending' ? `
+              <button class="btn-approve" onclick="decide(${app.id}, 'approved')">Approve</button>
+              <button class="btn-reject" onclick="decide(${app.id}, 'rejected')">Reject</button>
+            ` : `
+              <span class="decided-label">Decision recorded — ${app.status}</span>
+            `}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function decide(id, decision) {
+  const app = applications.find(a => a.id === id);
+  if (app) {
+    app.status = decision;
+    
+    // If approved, save email to approved list for signup
+    if (decision === 'approved') {
+      let approvedUsers = JSON.parse(localStorage.getItem('say_approved_users') || '[]');
+      if (!approvedUsers.includes(app.email)) {
+        approvedUsers.push(app.email);
+        localStorage.setItem('say_approved_users', JSON.stringify(approvedUsers));
+      }
+    }
+    
+    updateSubtitle();
+    renderList(currentTab);
+  }
+}
+
+    // Allow Enter key on login
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        const loginVisible = document.getElementById('loginScreen').style.display !== 'none';
+        if (loginVisible) doLogin();
+      }
+    });
+  </script>
+
+</body>
+</html>

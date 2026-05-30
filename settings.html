@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings — SAY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #FFF8F0;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+    }
+    h1 { color: #E76F51; margin-bottom: 1rem; }
+    input {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 0.5rem;
+      border: 1px solid #ddd;
+    }
+    button {
+      background: #2A9D8F;
+      color: white;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 2rem;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    .message { margin-top: 1rem; padding: 0.5rem; border-radius: 0.5rem; display: none; }
+    .success { background: #d4edda; color: #155724; display: block; }
+    .error { background: #f8d7da; color: #721c24; display: block; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Change Password</h1>
+  <input type="password" id="oldPassword" placeholder="Current password">
+  <input type="password" id="newPassword" placeholder="New password (min 6 chars)">
+  <input type="password" id="confirmPassword" placeholder="Confirm new password">
+  <button onclick="changePassword()">Update Password</button>
+  <div id="message" class="message"></div>
+  <p style="margin-top: 1rem; text-align: center;"><a href="members.html" style="color: #2A9D8F;">← Back</a></p>
+</div>
+<script>
+  const currentUser = JSON.parse(localStorage.getItem('say_current_user'));
+  if (!currentUser) window.location.href = 'login.html';
+
+  function changePassword() {
+    const oldPass = document.getElementById('oldPassword').value;
+    const newPass = document.getElementById('newPassword').value;
+    const confirmPass = document.getElementById('confirmPassword').value;
+    const msgDiv = document.getElementById('message');
+
+    const users = JSON.parse(localStorage.getItem('say_users') || '[]');
+    const user = users.find(u => u.email === currentUser.email);
+
+    if (!user || user.password !== oldPass) {
+      msgDiv.className = 'message error';
+      msgDiv.textContent = 'Current password is incorrect.';
+      return;
+    }
+
+    if (newPass.length < 6) {
+      msgDiv.className = 'message error';
+      msgDiv.textContent = 'New password must be at least 6 characters.';
+      return;
+    }
+
+    if (newPass !== confirmPass) {
+      msgDiv.className = 'message error';
+      msgDiv.textContent = 'New passwords do not match.';
+      return;
+    }
+
+    user.password = newPass;
+    localStorage.setItem('say_users', JSON.stringify(users));
+
+    msgDiv.className = 'message success';
+    msgDiv.textContent = 'Password changed! Redirecting...';
+    setTimeout(() => { window.location.href = 'members.html'; }, 1500);
+  }
+</script>
+</body>
+</html>
